@@ -10,7 +10,7 @@ const ROOM = "doctor's room 1";
 const SEEN_KEY = "callboard:announced";
 
 const INSTRUCTION = {
-  Called: `Please go to ${ROOM} now.`,
+  Called: `Please go to ${ROOM}.`,
   Completed: "Consultation finished. The next token will be called shortly.",
   Waiting: "Please wait. Your token number will appear here."
 };

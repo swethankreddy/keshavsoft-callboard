@@ -45,7 +45,7 @@
 
 /* A brass token, the kind clinics hand out: punched hole, raised rim, stamped number. */
 .disc {
-  --size: clamp(200px, 27vw, 440px);
+  --size: clamp(180px, min(24vw, 52vh), 420px);
   position: relative; flex: none;
   width: var(--size); height: var(--size); border-radius: 50%;
   display: grid; place-items: center; align-content: center; gap: calc(var(--size) * 0.01);
@@ -95,7 +95,7 @@
   @keyframes fade { from { opacity: 0.4; } }
 }
 
-.now-text { min-width: 0; display: grid; gap: clamp(8px, 1vw, 16px); align-content: center; }
+.now-text { flex: 1; min-width: 0; container-type: inline-size; display: grid; gap: clamp(8px, 1vw, 16px); align-content: center; }
 .now-pill {
   justify-self: start; display: inline-flex; align-items: center; gap: 10px;
   padding: 6px 18px 6px 14px; border-radius: 999px;
@@ -106,12 +106,13 @@
 .now-pill[data-status="Called"] { background: rgb(217 181 104 / 0.16); color: var(--tv-brass); }
 .now-pill[data-status="Completed"] { background: rgb(131 202 164 / 0.14); color: var(--tv-done); }
 .now-name {
-  font-size: clamp(36px, 4.6vw, 84px); font-weight: 800; line-height: 1.05; letter-spacing: -0.02em;
-  overflow-wrap: break-word; text-wrap: balance;
+  /* Sized by the column it sits in, not the window, so a long name never runs past the card. */
+  font-size: clamp(30px, 15cqi, 96px); font-weight: 800; line-height: 1.05; letter-spacing: -0.02em;
+  overflow-wrap: anywhere; hyphens: auto; text-wrap: balance;
 }
 .disc[data-state="idle"] + .now-text .now-name,
 .disc[data-state="past"] + .now-text .now-name { color: #cfd4d6; }
-.now-instruction { font-size: clamp(18px, 1.9vw, 32px); color: var(--tv-dim); max-width: 30ch; text-wrap: balance; }
+.now-instruction { font-size: clamp(18px, 5.2cqi, 34px); color: var(--tv-dim); text-wrap: pretty; }
 
 /* Up next */
 .next { display: flex; flex-direction: column; min-height: 0; padding: clamp(20px, 2.4vw, 36px); border: 1px solid var(--tv-line); border-radius: 28px; }
@@ -120,17 +121,18 @@
 .next-head p { color: var(--tv-dim); font-size: clamp(15px, 1.3vw, 20px); }
 .next-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; overflow: hidden; }
 .next-list li {
-  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: clamp(14px, 1.6vw, 24px);
+  display: grid; grid-template-columns: 2ch minmax(0, 1fr); align-items: baseline; gap: clamp(12px, 1.2vw, 18px);
   padding: clamp(10px, 1.1vw, 16px) 0; border-bottom: 1px solid var(--tv-line);
 }
 .next-list li:last-child { border-bottom: 0; }
-.next-number { min-width: 2.2ch; font-size: clamp(26px, 2.6vw, 44px); font-weight: 800; color: var(--tv-brass); letter-spacing: -0.02em; }
+.next-number { font-variant-numeric: tabular-nums; font-size: clamp(26px, 2.6vw, 44px); font-weight: 800; color: var(--tv-brass); letter-spacing: -0.02em; }
 .next-name { font-size: clamp(18px, 1.8vw, 30px); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .next-list .next-empty { display: block; color: var(--tv-dim); font-size: clamp(16px, 1.5vw, 24px); border: 0; }
 
 /* Recently called: for people who stepped out */
 .recent { margin-top: auto; padding-top: clamp(12px, 1.4vw, 20px); border-top: 1px solid var(--tv-line); color: var(--tv-dim); font-size: clamp(15px, 1.3vw, 20px); }
-.recent b { color: var(--tv-text); font-weight: 700; margin-right: 4px; }
+.recent b { display: block; font-weight: 600; margin-bottom: 4px; }
+.recent span { color: var(--tv-text); font-weight: 700; font-size: 1.25em; }
 .recent span + span::before { content: ", "; }
 
 /* Visible sign that an announcement is playing, for people who can't hear it */
