@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Waiting room · Callboard</title>
+  <link rel="icon" href="/shared/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/shared/base.css">
+  <link rel="stylesheet" href="/display/display.css">
+  <script type="module" src="/display/index.js"></script>
+</head>
+<body class="tv">
+  <div class="tv-frame" id="tv">
+    <header class="tv-bar">
+      <p class="tv-place">
+        <span class="tv-clinic">Outpatient clinic</span>
+        <span class="tv-room">Doctor's room 1</span>
+      </p>
+      <p class="tv-clock"><time id="clock-time"></time><span id="clock-date"></span></p>
+    </header>
+
+    <main class="tv-main">
+      <section class="now" aria-labelledby="now-heading">
+        <h1 class="sr-only" id="now-heading">Token now called</h1>
+        <div class="disc" id="disc" data-state="idle">
+          <span class="disc-word">Token</span>
+          <span class="disc-number" id="now-number">—</span>
+        </div>
+        <div class="now-text" aria-live="assertive" aria-atomic="true" id="now-text">
+          <span class="now-pill" id="now-status" data-status="none">Waiting</span>
+          <p class="now-name" id="now-name">No token called yet</p>
+          <p class="now-instruction" id="now-instruction">Please wait. Your token number will appear here.</p>
+        </div>
+      </section>
+
+      <section class="next" aria-labelledby="next-heading">
+        <div class="next-head">
+          <h2 id="next-heading">Up next</h2>
+          <p id="waiting-count"></p>
+        </div>
+        <ol class="next-list" id="next-list"></ol>
+      </section>
+    </main>
+
+    <footer class="tv-foot">
+      <span class="conn" id="conn" data-state="connecting">Connecting…</span>
+      <span class="tv-foot-spacer"></span>
+      <button class="tv-chip" type="button" data-action="sound" id="sound" aria-pressed="false">Turn on sound</button>
+      <button class="tv-chip" type="button" data-action="fullscreen">Full screen</button>
+    </footer>
+  </div>
+</body>
+</html>

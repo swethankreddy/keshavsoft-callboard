@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Doctor's desk · Callboard</title>
+  <link rel="icon" href="/shared/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/shared/base.css">
+  <link rel="stylesheet" href="/desk/desk.css">
+  <script type="module" src="/desk/index.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="/" aria-label="Callboard home">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">Callboard</span>
+    </a>
+    <span class="bar-place">Doctor's desk</span>
+    <span class="bar-date" id="today"></span>
+    <span class="bar-spacer"></span>
+    <span class="conn" id="conn" data-state="connecting">Connecting…</span>
+    <a class="btn btn-small" href="/display/" target="_blank" rel="noopener">Open waiting-room display</a>
+  </header>
+
+  <main class="desk" id="desk">
+    <section class="panel register" aria-labelledby="form-title">
+      <h2 class="panel-title" id="form-title">Register a patient</h2>
+      <form id="patient-form" novalidate autocomplete="off">
+        <div class="field">
+          <label for="name">Patient name</label>
+          <input id="name" name="name" type="text" required maxlength="60" aria-describedby="name-error" placeholder="e.g. Ravi Kumar">
+          <p class="field-error" id="name-error"></p>
+        </div>
+        <div class="field">
+          <label for="mobile">Mobile number</label>
+          <input id="mobile" name="mobile" type="tel" required inputmode="numeric" maxlength="16" aria-describedby="mobile-error" placeholder="10 digits">
+          <p class="field-error" id="mobile-error"></p>
+        </div>
+        <p class="form-error" id="form-error" role="alert"></p>
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit" id="submit">Register and give token</button>
+          <button class="btn btn-quiet" type="button" data-action="cancel-edit" id="cancel-edit" hidden>Cancel</button>
+        </div>
+      </form>
+
+      <div class="issued" id="issued" hidden aria-live="polite">
+        <span class="issued-number" id="issued-number"></span>
+        <span class="issued-text" id="issued-text"></span>
+      </div>
+    </section>
+
+    <section class="panel serving" aria-labelledby="serving-title" id="serving">
+      <h2 class="sr-only" id="serving-title">Now serving</h2>
+      <div class="serving-body" id="serving-body"></div>
+    </section>
+
+    <section class="panel queue" aria-labelledby="queue-title">
+      <div class="queue-head">
+        <h2 class="panel-title" id="queue-title">Today's patients</h2>
+        <div class="tabs" role="tablist" aria-label="Filter by status" id="tabs"></div>
+      </div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th scope="col" class="col-token">Token</th>
+              <th scope="col">Patient</th>
+              <th scope="col" class="col-time">Registered</th>
+              <th scope="col" class="col-status">Status</th>
+              <th scope="col" class="col-actions"><span class="sr-only">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <p class="empty" id="empty" hidden></p>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

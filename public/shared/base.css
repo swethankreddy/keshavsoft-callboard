@@ -1,0 +1,103 @@
+/* Callboard: shared tokens and base styles. Palette: Graphite & Brass. */
+@import url("https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600;700;800&display=swap");
+
+:root {
+  --font: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --ink: #22272b;
+  --ink-2: #4a535b;
+  --muted: #69727a;
+  --line: #d9dde0;
+  --line-soft: #e8ebed;
+  --paper: #f4f5f3;
+  --surface: #ffffff;
+
+  --brass: #a8823a;
+  --brass-ink: #7d5f22;      /* brass text on light: 5.6:1 on white */
+  --brass-tint: #f4ecdb;
+  --brass-line: #e3d2ab;
+
+  --wait: #56616b;
+  --wait-tint: #eceef0;
+  --done: #2e7a5e;
+  --done-tint: #e2efe8;
+  --danger: #b3412e;
+  --danger-tint: #f7e5e1;
+
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 16px;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --focus: 0 0 0 3px #fff, 0 0 0 5px var(--brass);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--paper);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p { margin: 0; }
+button, input { font: inherit; color: inherit; }
+a { color: inherit; }
+
+:focus-visible { outline: none; box-shadow: var(--focus); border-radius: var(--r-sm); }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 40px; padding: 0 16px;
+  border: 1px solid var(--line); border-radius: var(--r-md);
+  background: var(--surface); color: var(--ink);
+  font-weight: 600; font-size: 15px; text-decoration: none; white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 120ms var(--ease-out);
+}
+.btn:active { transform: scale(0.97); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+.btn-primary { background: var(--ink); border-color: var(--ink); color: #fff; }
+.btn-brass { background: var(--brass); border-color: var(--brass); color: #1f1708; }
+.btn-quiet { border-color: transparent; background: transparent; color: var(--ink-2); }
+.btn-small { min-height: 34px; padding: 0 12px; font-size: 14px; border-radius: 8px; }
+.btn-danger { color: var(--danger); }
+.btn-danger[data-armed] { background: var(--danger); border-color: var(--danger); color: #fff; }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { border-color: #b9c0c5; }
+  .btn-primary:hover { background: #343b41; border-color: #343b41; }
+  .btn-brass:hover { background: #b8913f; border-color: #b8913f; }
+  .btn-quiet:hover { background: var(--line-soft); }
+}
+
+/* Status pills: word + colour, never colour alone */
+.pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 2px 10px 2px 8px; border-radius: 999px;
+  font-size: 13px; font-weight: 600; white-space: nowrap;
+}
+.pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.pill[data-status="Waiting"] { background: var(--wait-tint); color: var(--wait); }
+.pill[data-status="Called"] { background: var(--brass-tint); color: var(--brass-ink); }
+.pill[data-status="Completed"] { background: var(--done-tint); color: var(--done); }
+
+/* Connection state */
+.conn { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
+.conn::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #9aa3aa; }
+.conn[data-state="live"]::before { background: var(--done); }
+.conn[data-state="reconnecting"]::before { background: var(--danger); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+}

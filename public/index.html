@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Callboard</title>
+  <link rel="icon" href="/shared/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/shared/base.css">
+  <style>
+    .start { max-width: 760px; margin: 0 auto; padding: 72px 24px; }
+    .start-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+    .start-head img { width: 44px; height: 44px; }
+    .start h1 { font-size: 34px; font-weight: 800; letter-spacing: -0.02em; }
+    .start-lead { font-size: 18px; color: var(--ink-2); max-width: 56ch; margin-bottom: 36px; }
+    .screens { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .screen { display: block; padding: 22px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); text-decoration: none; transition: border-color 150ms ease, transform 120ms var(--ease-out); }
+    .screen:active { transform: scale(0.99); }
+    .screen h2 { font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+    .screen p { color: var(--ink-2); }
+    .screen-tv { background: #1d2124; border-color: #1d2124; color: #eef0ee; }
+    .screen-tv p { color: #a4acb1; }
+    @media (hover: hover) and (pointer: fine) { .screen:hover { border-color: var(--brass); } }
+    @media (max-width: 640px) { .screens { grid-template-columns: 1fr; } .start { padding-top: 40px; } }
+  </style>
+</head>
+<body>
+  <main class="start">
+    <div class="start-head"><img src="/shared/icon.svg" alt=""><h1>Callboard</h1></div>
+    <p class="start-lead">Register patients, give them a token, and call them in. The waiting-room screen shows who is called and announces it.</p>
+    <div class="screens">
+      <a class="screen" href="/desk/">
+        <h2>Doctor's desk</h2>
+        <p>Register patients and call, recall or complete appointments.</p>
+      </a>
+      <a class="screen screen-tv" href="/display/" target="_blank" rel="noopener">
+        <h2>Waiting-room display</h2>
+        <p>Open on the TV. Open it on more than one screen if you like.</p>
+      </a>
+    </div>
+  </main>
+</body>
+</html>

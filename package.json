@@ -1,0 +1,22 @@
+{
+  "name": "keshavsoft-callboard",
+  "version": "1.0.0",
+  "description": "Appointment registration and notification system: doctor desk + waiting-room display, JSON file storage, live updates over WebSocket.",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20.6.0" },
+  "scripts": {
+    "generate": "node scripts/generate.js",
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "test": "node --test \"test/*.test.js\""
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.19.0",
+    "dom-primitive-bindings": "^1.9.1",
+    "hono": "^4.6.14",
+    "json-api-builder-create-endpoints": "^1.7.1",
+    "ws": "^8.18.3",
+    "ws-primitive-bindings": "github:keshavsoft/ws-primitive-bindings"
+  }
+}
