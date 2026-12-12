@@ -17,7 +17,7 @@ Data is stored in one JSON file. Every screen updates live over a WebSocket.
 
 ## Install and run
 
-Requires **Node.js 22 or newer** (the tests use Node's built-in `WebSocket` client), npm and Git. Git is needed because `ws-primitive-bindings` is installed straight from KeshavSoft's GitHub.
+Requires **Node.js 22 or newer** (the tests use Node's built-in `WebSocket` client) and npm. `ws-primitive-bindings` isn't on npm, so `package.json` downloads it from KeshavSoft's GitHub, pinned to one commit so a later change there can't break this app.
 
 ```bash
 git clone https://github.com/swethankreddy/keshavsoft-callboard.git
@@ -44,6 +44,8 @@ Set `PORT` to use another port (`PORT=5651 npm start`, or put `PORT=5651` in a `
 
 **Sound:** browsers block sound until someone clicks the page, so the display has a **Turn on sound** button. After a refresh, a single tap anywhere turns sound back on.
 
+**Hosting.** `render.yaml` describes the live demo on Render's free plan: `npm ci`, then `npm start`, with `/api/health` as the health check. Render puts free services to sleep after 15 idle minutes, so `.github/workflows/keep-awake.yml` opens the health check every 10 minutes (it reads the address from the repository variable `LIVE_URL`). The demo's JSON file starts empty and is reset whenever the service is redeployed.
+
 Other commands:
 
 | Command | What it does |
@@ -59,7 +61,7 @@ Other commands:
 | Package (repository) | Where | What it does here |
 | --- | --- | --- |
 | [`json-api-builder-create-endpoints`](https://github.com/keshavsoft/json-api-builder-create-endpoints) (npm 1.7.1) | `scripts/generate.js` → `server/generated/` | **CRUD.** Stage 6 of KeshavSoft's JSON API Builder. From `spec/input/api.json` it generates the Hono router and one handler per operation (`list`, `create`, `read`, `update`, `delete`) that read and write `server/generated/data/appointments.json`. The generated files are committed unchanged. |
-| [`ws-primitive-bindings`](https://github.com/keshavsoft/ws-primitive-bindings) (installed from GitHub; it isn't on npm) | `public/shared/live.js`, `public/*/socket.json` | **Communication, browser side.** Each screen declares its socket wiring in `socket.json` (`open`, `close`, and messages routed by `type`: `state` and `called`), and `bindWs()` connects them to functions in `actions.js`. |
+| [`ws-primitive-bindings`](https://github.com/keshavsoft/ws-primitive-bindings) (from GitHub, pinned to commit `1fde741`; it isn't on npm) | `public/shared/live.js`, `public/*/socket.json` | **Communication, browser side.** Each screen declares its socket wiring in `socket.json` (`open`, `close`, and messages routed by `type`: `state` and `called`), and `bindWs()` connects them to functions in `actions.js`. |
 | [`dom-primitive-bindings`](https://github.com/keshavsoft/dom-primitive-bindings) (npm 1.9.1) | `public/*/bindings.json`, `public/*/index.js` | **UI events.** One delegated listener per event type on each screen's container (`bindEvents("desk", bindings, actions)`), declared in `bindings.json`. Buttons say what they do with `data-action`. |
 
 Both browser packages are plain ES modules with no dependencies, so the server hands them to the browser from `node_modules` (`/vendor/...`) and no bundler is needed.

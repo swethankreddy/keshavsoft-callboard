@@ -1,0 +1,13 @@
+# Render Blueprint: one Node web service on the free plan.
+# Render runs `npm start`, which reads PORT from the environment.
+services:
+  - type: web
+    name: keshavsoft-callboard
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
