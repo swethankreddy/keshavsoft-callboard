@@ -18,13 +18,17 @@
     <span class="bar-place">Doctor's desk</span>
     <span class="bar-date" id="today"></span>
     <span class="bar-spacer"></span>
+    <span class="screens" id="screens" data-count="0" title="Waiting-room displays connected right now">No display connected</span>
     <span class="conn" id="conn" data-state="connecting">Connecting…</span>
-    <a class="btn btn-small" href="/display/" target="_blank" rel="noopener">Open waiting-room display</a>
+    <a class="btn btn-small" href="/display/" target="_blank" rel="noopener">Open display</a>
   </header>
 
   <main class="desk" id="desk">
     <section class="panel register" aria-labelledby="form-title">
-      <h2 class="panel-title" id="form-title">Register a patient</h2>
+      <div class="register-head">
+        <h2 class="panel-title" id="form-title">Register a patient</h2>
+        <p class="next-token" id="next-token" aria-live="polite"></p>
+      </div>
       <form id="patient-form" novalidate autocomplete="off">
         <div class="field">
           <label for="name">Patient name</label>
@@ -47,6 +51,15 @@
         <span class="issued-number" id="issued-number"></span>
         <span class="issued-text" id="issued-text"></span>
       </div>
+
+      <dl class="summary" id="summary" aria-label="Today so far"></dl>
+
+      <p class="keys" aria-label="Keyboard shortcuts">
+        <span><kbd>N</kbd> Call next</span>
+        <span><kbd>C</kbd> Complete</span>
+        <span><kbd>R</kbd> Recall</span>
+        <span><kbd>/</kbd> New patient</span>
+      </p>
     </section>
 
     <section class="panel serving" aria-labelledby="serving-title" id="serving">
@@ -57,6 +70,10 @@
     <section class="panel queue" aria-labelledby="queue-title">
       <div class="queue-head">
         <h2 class="panel-title" id="queue-title">Today's patients</h2>
+        <label class="search">
+          <span class="sr-only">Search patients</span>
+          <input id="search" name="search" type="search" placeholder="Search name, mobile or token" autocomplete="off">
+        </label>
         <div class="tabs" role="tablist" aria-label="Filter by status" id="tabs"></div>
       </div>
       <div class="table-wrap">
@@ -65,7 +82,7 @@
             <tr>
               <th scope="col" class="col-token">Token</th>
               <th scope="col">Patient</th>
-              <th scope="col" class="col-time">Registered</th>
+              <th scope="col" class="col-time">Wait</th>
               <th scope="col" class="col-status">Status</th>
               <th scope="col" class="col-actions"><span class="sr-only">Actions</span></th>
             </tr>
@@ -75,8 +92,11 @@
         <p class="empty" id="empty" hidden></p>
       </div>
     </section>
-  </main>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite">
+      <span id="toast-text"></span>
+      <button class="toast-undo" type="button" data-action="undo" id="toast-undo" hidden>Undo</button>
+    </div>
+  </main>
 </body>
 </html>

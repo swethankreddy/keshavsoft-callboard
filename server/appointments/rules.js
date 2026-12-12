@@ -10,12 +10,15 @@ export const STATUS = Object.freeze({
 });
 
 // Which status changes the desk may make. Called -> Called is a "recall":
-// the same patient is announced again.
+// the same patient is announced again. Completed -> Called is only the desk's
+// "Undo" right after pressing Complete (see UNDO_MS); it is not announced.
 const ALLOWED = {
   Waiting: ["Called"],
   Called: ["Called", "Waiting", "Completed"],
-  Completed: []
+  Completed: ["Called"]
 };
+
+export const UNDO_MS = 2 * 60 * 1000;
 
 /** Local calendar date, e.g. "2026-12-12". Token numbers restart every day. */
 export const today = (now = new Date()) => now.toLocaleDateString("en-CA");
@@ -107,6 +110,15 @@ export function appointmentUpdate(input, current, now = new Date()) {
       return { error: `Token ${current.number} is ${current.status}; it can't move to ${next}.`, field: "status", status: 409 };
     }
     changes.status = next;
+    if (current.status === STATUS.COMPLETED) {
+      // Undo of Complete: reopen the same consultation, no new announcement.
+      const age = now - new Date(current.completedAt ?? 0);
+      if (!(age <= UNDO_MS)) {
+        return { error: `Token ${current.number} was completed more than 2 minutes ago and can't be reopened.`, field: "status", status: 409 };
+      }
+      changes.completedAt = null;
+      return { changes, called: false };
+    }
     if (next === STATUS.CALLED) {
       changes.calledAt = now.toISOString();
       called = true;

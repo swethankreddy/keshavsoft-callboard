@@ -37,7 +37,7 @@ const api = async (method, path, body) => {
 
 /** Opens a socket and collects every JSON message it receives. */
 async function listen() {
-  const socket = new WebSocket(wsUrl);
+  const socket = new WebSocket(wsUrl + "?screen=desk");
   const messages = [];
   const waiters = [];
   socket.addEventListener("message", (event) => {
@@ -129,4 +129,32 @@ test("simultaneous registrations get different token numbers", async () => {
   );
   const numbers = results.map((r) => r.body.number);
   assert.equal(new Set(numbers).size, 8, `got ${numbers}`);
+});
+
+test("Undo of Complete reopens the consultation without a new announcement", async () => {
+  const p = await api("POST", "/api/v1/appointments", { name: "Undo Patient", mobile: "9111111111" });
+  const called = await api("PUT", `/api/v1/appointments/${p.body.id}`, { status: "Called" });
+  await api("PUT", `/api/v1/appointments/${p.body.id}`, { status: "Completed" });
+  const reopened = await api("PUT", `/api/v1/appointments/${p.body.id}`, { status: "Called" });
+  assert.equal(reopened.status, 200);
+  assert.equal(reopened.body.completedAt, null);
+  assert.equal(reopened.body.calledAt, called.body.calledAt, "same consultation, not a new call");
+
+  // After the 2-minute window, Completed is final.
+  await api("PUT", `/api/v1/appointments/${p.body.id}`, { status: "Completed" });
+  const rows = JSON.parse(await readFile(DATA_FILE, "utf8"));
+  rows.find((r) => r.id === p.body.id).completedAt = new Date(Date.now() - 3 * 60_000).toISOString();
+  await writeFile(DATA_FILE, JSON.stringify(rows));
+  const late = await api("PUT", `/api/v1/appointments/${p.body.id}`, { status: "Called" });
+  assert.equal(late.status, 409);
+});
+
+test("desks are told how many displays are connected", async () => {
+  const desk = await listen();
+  assert.equal((await desk.next("state")).screens, 0);
+  const tv = new WebSocket(wsUrl + "?screen=display");
+  assert.equal((await desk.next("state")).screens, 1);
+  tv.close();
+  assert.equal((await desk.next("state")).screens, 0);
+  desk.socket.close();
 });

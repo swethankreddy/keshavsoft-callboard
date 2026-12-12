@@ -12,6 +12,7 @@ restoreSound();
 bindEvents("tv", domBindings, domActions);
 
 connectLive({
+  screen: "display",
   bindings: socketBindings,
   actions: socketActions,
   onStatus(status) {

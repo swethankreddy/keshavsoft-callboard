@@ -47,6 +47,17 @@ export function render({ appointments, current, lastCalled }) {
     items.push(li);
   }
   $("next-list").replaceChildren(...items);
+
+  // Recently called: the last three before the one on screen.
+  const recent = appointments
+    .filter((r) => r.calledAt && r.id !== shown?.id)
+    .sort((a, b) => b.calledAt.localeCompare(a.calledAt))
+    .slice(0, 3);
+  const recentEl = $("recent");
+  recentEl.hidden = recent.length === 0;
+  recentEl.replaceChildren(
+    Object.assign(document.createElement("b"), { textContent: "Recently called" }),
+    ...recent.map((r) => Object.assign(document.createElement("span"), { textContent: token(r.number) })));
 }
 
 function celebrate() {
@@ -54,6 +65,14 @@ function celebrate() {
   disc.classList.remove("is-new");
   void disc.offsetWidth; // restart the CSS animation
   disc.classList.add("is-new");
+}
+
+let announceTimer;
+function showAnnouncing(ms) {
+  const el = $("announcing");
+  el.hidden = false;
+  clearTimeout(announceTimer);
+  announceTimer = setTimeout(() => { el.hidden = true; }, ms);
 }
 
 function renderSoundButton() {
@@ -77,6 +96,7 @@ export const socketActions = {
     sessionStorage.setItem(SEEN_KEY, key);
 
     celebrate();
+    showAnnouncing(6000);
     const wait = sound.chime();
     setTimeout(() => sound.announce(`Token number ${appointment.number}. ${appointment.name}, please go to ${ROOM}.`), wait);
   },

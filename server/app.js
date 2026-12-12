@@ -28,7 +28,7 @@ export function createApp(hub) {
   app.use("/api/v1/appointments/*", appointmentRules(hub));
   app.route("/api/v1/appointments", appointmentRoutes);
 
-  app.get("/api/health", (c) => c.json({ ok: true, screens: hub.clients() }));
+  app.get("/api/health", (c) => c.json({ ok: true, connections: hub.clients(), displays: hub.screens() }));
 
   // 2. KeshavSoft libraries for the browser.
   for (const [name, dir] of Object.entries(vendor)) {

@@ -15,3 +15,8 @@ export function minutesSince(iso, now = Date.now()) {
   const m = Math.max(0, Math.round((now - new Date(iso).getTime()) / 60000));
   return m < 1 ? "just now" : `${m} min`;
 }
+
+/** Whole minutes between two times (ISO strings, Dates or ms). */
+export function minutesBetween(from, to = Date.now()) {
+  return Math.max(0, Math.floor((new Date(to).getTime() - new Date(from).getTime()) / 60000));
+}

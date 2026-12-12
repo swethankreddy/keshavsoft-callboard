@@ -2,8 +2,8 @@
 
 KeshavSoft practical assessment, Task 2. A clinic desk registers patients and gives each one a token number. The doctor calls tokens in, and a waiting-room screen shows who is called, with a chime and a spoken announcement.
 
-- **Doctor's desk** (`/desk/`): register a patient (name + mobile), get a token number, see today's list, filter by status, call, recall, complete, send back to the queue, edit and delete.
-- **Waiting-room display** (`/display/`): the called token on a brass token disc, the patient's name and status, the next few tokens, a clock, the connection state and a sound switch. Open it on as many screens as you like.
+- **Doctor's desk** (`/desk/`): register a patient (name + mobile), get a token number, see today's list, search it, filter it, call the next patient with one button or the N key, recall, complete, send back to the queue, edit and delete. Call, Complete and Delete can be undone for a few seconds.
+- **Waiting-room display** (`/display/`): the called token on a brass token disc, the patient's name and status, the next few tokens, the tokens called recently, a clock, the connection state, a visible "Announcing" mark while the voice plays, and a sound switch. Open it on as many screens as you like; the desk shows how many are connected.
 
 Data is stored in one JSON file. Every screen updates live over a WebSocket.
 
@@ -130,13 +130,15 @@ Token numbers start again at 1 every day. Mobile numbers are stored as 10 digits
 
 Errors look like `{ "error": "Enter a 10-digit mobile number starting with 6, 7, 8 or 9.", "field": "mobile" }`, and the desk shows the message under the field it names.
 
-**Status changes:** `Waiting → Called`, `Called → Completed`, `Called → Waiting` (back to the queue), `Called → Called` (recall: the display announces it again). Completed is final. When the desk calls a new patient while another is still Called, the desk completes the current one first.
+**Status changes:** `Waiting → Called`, `Called → Completed`, `Called → Waiting` (back to the queue), `Called → Called` (recall: the display announces it again). `Completed → Called` is allowed only within 2 minutes of completing, so the desk's **Undo** can reopen a consultation; it keeps the original call time and is not announced again. After that, Completed is final. When the desk calls a new patient while another is still Called, the desk completes the current one first.
 
 ### WebSocket messages (`/ws`)
 
+Screens connect to `/ws?screen=display` or `/ws?screen=desk`. The server counts displays so the desk can warn "No display connected" before anyone is called into an empty room.
+
 | `type` | When | Body |
 | --- | --- | --- |
-| `state` | on connect, and after every change | `{ date, appointments, current, lastCalled }` |
+| `state` | on connect, and after every change | `{ date, appointments, current, lastCalled, screens }`, where `screens` is the number of open displays |
 | `called` | a patient is called or recalled | `{ appointment }`: the display plays the chime and says "Token number 3. Mohammed Irfan, please go to doctor's room 1." |
 
 ---
@@ -148,8 +150,8 @@ Errors look like `{ "error": "Enter a 10-digit mobile number starting with 6, 7,
 | Register with name and mobile | Desk form; checked in the browser and again on the server |
 | Generate an appointment number | Middleware: next number for today, inside the write queue |
 | Save in a JSON file | `server/generated/data/appointments.json` via the generated handlers |
-| Display registered appointments | Desk table with status filters and counts |
-| Call with a button | Row **Call**, and **Call next** in the Now serving card |
+| Display registered appointments | Desk table: Active / Waiting / Completed tabs with counts, search by name, mobile or token; completed patients fold away |
+| Call with a button | **Call next** (one brass button, or the N key), and **Call** on any waiting row |
 | Status Waiting / Called / Completed | Pills on the desk; **Complete**, **Recall**, **Back to queue** |
 | Display shows the current call, name and number | Brass token disc + name + status pill |
 | Display updates when the doctor calls | `called` / `state` messages over the WebSocket |
@@ -159,9 +161,13 @@ Errors look like `{ "error": "Enter a 10-digit mobile number starting with 6, 7,
 | Bonus: audio announcements | `speechSynthesis`, Indian English voice where available |
 | Bonus: multiple display screens | Every open display receives every broadcast |
 | Bonus: recovery after refresh | The server sends the full state when a screen connects; a refresh shows the current call without announcing it again |
-| Edit and delete | Edit fills the form; delete asks for a second press to confirm |
+| Edit and delete | In each row's ⋯ menu. Edit fills the form; delete hides the row at once and is only sent to the server after 6 seconds, so **Undo** can cancel it |
 
 Plus: automatic reconnect with back-off and a connection indicator on both screens; the desk falls back to HTTP reads while the socket is down. Patient names are written with `textContent`, so a name can never inject HTML. Keyboard focus is visible, reduced motion is respected, and the desk works on phones.
+
+**Keyboard shortcuts on the desk:** N call next, C complete, R recall, / new patient, Esc leave a field, close a menu or cancel an edit. Shortcuts are ignored while typing in a field.
+
+**Waiting time:** each waiting row shows minutes since registration. After 30 minutes it turns amber with a clock mark and the words "Long wait". The side panel shows how many are waiting, how many were seen and the average wait.
 
 ---
 
@@ -206,3 +212,7 @@ docs/screenshots/                README images
 ## Design notes
 
 The display is read from across a room by patients of every age, so the whole UI uses **Atkinson Hyperlegible Next**, a typeface made for low-vision readers. The called token is drawn as a **brass token disc**, like the numbered tokens clinics hand out. It is the one bold element; everything else stays quiet: graphite, warm paper and brass. Status is always shown as a word plus a colour, never colour alone. There is one animation: the disc settles in with a shine when a new token is called, and it reduces to a simple fade when the system asks for reduced motion.
+
+**Colour.** The palette was refined with a colour-expert pass and is defined in OKLCH in `public/shared/base.css`: reference tokens (graphite, paper, brass, green, amber, red) map to semantic tokens (`--ink`, `--surface`, `--brass`, `--wait`, `--done`, `--late`, `--danger`), and components use only the semantic ones. Every text pair was checked against WCAG: body text 15:1, secondary text at least 4.8:1, brass text on white 6.9:1, ink on the brass button 4.9:1; on the TV, text is 13:1 and the dim text 6.7:1. Amber "long wait" and brass "called" are close in hue, so long wait never relies on colour: it always carries the clock mark and the words.
+
+**UX changes after the first review.** One primary action per screen (the brass **Call next**); rare actions (edit, delete) moved into a ⋯ menu; confirmations replaced with Undo; completed patients folded away so the active queue stays short; a display-count warning in the header.

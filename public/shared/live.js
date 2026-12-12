@@ -7,9 +7,9 @@
 
 import { bindWs } from "/vendor/ws-primitive-bindings/index.js";
 
-const socketUrl = () => `${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/ws`;
+const socketUrl = (screen) => `${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/ws?screen=${screen}`;
 
-export function connectLive({ bindings, actions, onStatus = () => {} }) {
+export function connectLive({ screen, bindings, actions, onStatus = () => {} }) {
   let delay = 500;
   let socket = null;
 
@@ -26,7 +26,7 @@ export function connectLive({ bindings, actions, onStatus = () => {} }) {
   };
 
   function open() {
-    socket = new WebSocket(socketUrl());
+    socket = new WebSocket(socketUrl(screen));
     bindWs(socket, bindings, wired);
   }
 
