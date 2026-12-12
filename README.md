@@ -17,10 +17,10 @@ Data is stored in one JSON file. Every screen updates live over a WebSocket.
 
 ## Install and run
 
-Requires Node.js 20.6 or newer, npm and Git.
+Requires **Node.js 22 or newer** (the tests use Node's built-in `WebSocket` client), npm and Git. Git is needed because `ws-primitive-bindings` is installed straight from KeshavSoft's GitHub.
 
 ```bash
-git clone <this repository>
+git clone https://github.com/swethankreddy/keshavsoft-callboard.git
 cd keshavsoft-callboard
 npm install
 npm start
@@ -32,6 +32,15 @@ Then open:
 - Waiting-room display: <http://localhost:3000/display/> (open it in a second window, or on another device on the same network at `http://<your-ip>:3000/display/`)
 
 Set `PORT` to use another port (`PORT=5651 npm start`, or put `PORT=5651` in a `.env` file).
+
+**Try it in two minutes:**
+
+1. Open the desk and the display side by side, and click **Turn on sound** on the display.
+2. Register two patients on the desk. Each gets the next token number, and both appear under *Up next* on the display.
+3. Press **Call next** (or the N key). The display shows the token and name, chimes, and reads the call aloud.
+4. Press **Complete** (or C), then **Undo** in the message at the bottom. The patient is back with the doctor.
+5. Refresh the display. It shows the current call again without repeating the announcement.
+6. Open a second display window. The desk header changes to "2 displays connected", and both update together.
 
 **Sound:** browsers block sound until someone clicks the page, so the display has a **Turn on sound** button. After a refresh, a single tap anywhere turns sound back on.
 

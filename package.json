@@ -4,7 +4,7 @@
   "description": "Appointment registration and notification system: doctor desk + waiting-room display, JSON file storage, live updates over WebSocket.",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=20.6.0" },
+  "engines": { "node": ">=22.0.0" },
   "scripts": {
     "generate": "node scripts/generate.js",
     "start": "node server/index.js",

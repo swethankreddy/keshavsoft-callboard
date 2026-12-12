@@ -96,6 +96,7 @@ export const socketActions = {
     sessionStorage.setItem(SEEN_KEY, key);
 
     celebrate();
+    if (!sound.isOn()) return; // the disc animation is the only signal when sound is off
     showAnnouncing(6000);
     const wait = sound.chime();
     setTimeout(() => sound.announce(`Token number ${appointment.number}. ${appointment.name}, please go to ${ROOM}.`), wait);
