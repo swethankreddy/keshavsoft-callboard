@@ -5,6 +5,8 @@ KeshavSoft practical assessment, Task 2. A clinic desk registers patients and gi
 - **Doctor's desk** (`/desk/`): register a patient (name + mobile), get a token number, see today's list, search it, filter it, call the next patient with one button or the N key, recall, complete, send back to the queue, edit and delete. Call, Complete and Delete can be undone for a few seconds.
 - **Waiting-room display** (`/display/`): the called token on a brass token disc, the patient's name and status, the next few tokens, the tokens called recently, a clock, the connection state, a visible "Announcing" mark while the voice plays, and a sound switch. Open it on as many screens as you like; the desk shows how many are connected.
 
+**Live demo:** <https://callboard.swethank.com> (desk: [/desk/](https://callboard.swethank.com/desk/), display: [/display/](https://callboard.swethank.com/display/)). Open both, side by side or on two devices.
+
 Data is stored in one JSON file. Every screen updates live over a WebSocket.
 
 | Doctor's desk | Waiting-room display |
